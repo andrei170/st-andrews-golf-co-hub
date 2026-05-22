@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visibility Audit | St Andrews Golf Company | AG Consulting</title>
+<style>
+  :root{
+    --ink:#10110f; --paper:#f7f5ef; --card:#ffffff; --line:#e3ddcf;
+    --green:#1f4034; --green-2:#2c5a48; --gold:#9a7b3f; --gold-soft:#c9a766;
+    --muted:#5d5a50; --flag:#8a3a2c; --flag-bg:#f6e9e4; --ok:#2c5a48; --ok-bg:#e7efe9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--paper); color:var(--ink); line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  h1,h2,h3,.eyebrow,.btn,.tag,.label{font-family:'Helvetica Neue',Arial,sans-serif}
+
+  /* Header */
+  header.masthead{background:var(--green);color:#f4f1e8;padding:18px 0;border-bottom:3px solid var(--gold)}
+  .masthead .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .brand{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;letter-spacing:.14em;font-size:14px;text-transform:uppercase}
+  .brand span{color:var(--gold-soft)}
+  .masthead .meta{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c7d3cb;opacity:.9}
+
+  /* Hero */
+  .hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:18px}
+  .hero h1{font-size:40px;line-height:1.12;font-weight:700;color:var(--green);margin-bottom:18px;letter-spacing:-.01em}
+  .hero .sub{font-size:19px;color:var(--muted);max-width:680px}
+  .prepared{margin-top:30px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .prepared b{color:var(--ink)}
+
+  /* Bombshell */
+  .bombshell{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);padding:34px 38px;margin:40px 0;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  .bombshell .label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+  .bombshell p{font-size:21px;line-height:1.5;color:var(--ink)}
+  .bombshell strong{color:var(--green)}
+
+  /* Section */
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  .sec-head{margin-bottom:30px}
+  .sec-head .kicker{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+  .sec-head h2{font-size:28px;color:var(--green);font-weight:700;line-height:1.2}
+  .sec-head .note{margin-top:10px;color:var(--muted);font-size:16px}
+
+  /* Findings */
+  .finding{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0;margin-bottom:24px;overflow:hidden}
+  .finding .top{display:flex;align-items:flex-start;gap:16px;padding:24px 28px 18px;border-bottom:1px solid var(--line)}
+  .num{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--green);color:#f4f1e8;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .finding .top h3{font-size:21px;color:var(--ink);font-weight:700;line-height:1.3;padding-top:6px}
+  .tag{display:inline-block;font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:3px;margin-top:7px}
+  .tag.high{background:var(--flag-bg);color:var(--flag)}
+  .tag.med{background:#f4eede;color:var(--gold)}
+  .body-row{padding:20px 28px;border-bottom:1px solid var(--line)}
+  .body-row:last-child{border-bottom:0}
+  .body-row .label{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
+  .body-row p{font-size:16px;color:var(--ink)}
+  .body-row.fix{background:var(--ok-bg)}
+  .body-row.fix .label{color:var(--ok)}
+
+  /* Roadmap */
+  .road{counter-reset:step;list-style:none}
+  .road li{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 26px 22px 70px;margin-bottom:16px;position:relative}
+  .road li::before{counter-increment:step;content:counter(step);position:absolute;left:22px;top:22px;width:32px;height:32px;background:var(--gold);color:#fff;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .road li h4{font-family:'Helvetica Neue',Arial,sans-serif;font-size:17px;color:var(--green);margin-bottom:5px}
+  .road li .phase{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:6px}
+  .road li p{font-size:15px;color:var(--muted)}
+
+  /* CTA */
+  .cta{background:var(--green);color:#f4f1e8;text-align:center;border:0;border-radius:4px;padding:54px 40px;margin:44px 0 56px}
+  .cta .kicker{color:var(--gold-soft);font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:16px}
+  .cta h2{color:#fff;font-size:30px;margin-bottom:14px;line-height:1.2}
+  .cta p{color:#cdd8d0;font-size:17px;max-width:560px;margin:0 auto 28px}
+  .btn{display:inline-block;background:var(--gold);color:#1a1305;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.04em;padding:16px 36px;border-radius:3px;transition:background .18s}
+  .btn:hover{background:var(--gold-soft)}
+  .cta .demo-note{margin-top:18px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;color:#9fb0a6;letter-spacing:.04em}
+
+  footer{padding:36px 0 60px;text-align:center}
+  footer .brand{color:var(--green)}
+  footer .brand span{color:var(--gold)}
+  footer p{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.03em}
+  footer a{color:var(--green-2)}
+
+  @media (max-width:640px){
+    .hero h1{font-size:30px}
+    .hero .sub{font-size:17px}
+    .bombshell{padding:24px 22px}
+    .bombshell p{font-size:18px}
+    .sec-head h2{font-size:23px}
+    .finding .top{flex-direction:column;gap:10px}
+    .cta h2{font-size:24px}
+    .road li{padding-left:64px}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">AG <span>Consulting</span></div>
+    <div class="meta">Search &amp; AI Visibility Audit</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" style="border-bottom:0;padding-bottom:20px">
+    <div class="eyebrow">Prepared for St Andrews Golf Company</div>
+    <h1>The oldest golf clubmaker in the world is hard to find when people search for one.</h1>
+    <p class="sub">A focused review of how St Andrews Golf Company shows up in Google and in AI answer engines (ChatGPT, Google AI Overviews, Perplexity) against the heritage and craft you actually hold.</p>
+    <div class="prepared">Audit by <b>Andrei Givero, AG Consulting</b> &nbsp;|&nbsp; Site reviewed: standrewsgolfco.com</div>
+  </section>
+
+  <div class="bombshell">
+    <div class="label">The headline finding</div>
+    <p>You are <strong>the last remaining Scottish golf club manufacturer</strong> with a 145-year lineage and three historic brands (George Nicoll 1881, Tom Stewart, St Andrews Golf Co.) under one roof in the Home of Golf. Yet across the searches buyers actually run, that authority is <strong>under-indexed</strong>. On generic queries like "where to buy hickory golf clubs" and "made to order custom golf clubs," the results are dominated by US makers and guide-list aggregators. Your unrepeatable craft story only surfaces when someone already types your name.</p>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <div class="kicker">What I found</div>
+      <h2>Four gaps between your authority and your visibility</h2>
+      <p class="note">Each finding below is what it is, why it costs you, and the fix. All observations are from your live site and live search results reviewed for this audit.</p>
+    </div>
+
+    <!-- Finding 1 -->
+    <div class="finding">
+      <div class="top">
+        <div class="num">1</div>
+        <div>
+          <h3>No structured data (JSON-LD) on the site</h3>
+          <span class="tag high">High priority</span>
+        </div>
+      </div>
+      <div class="body-row">
+        <div class="label">What it is</div>
+        <p>Reviewing the homepage source, I found no Organization, LocalBusiness, Store, or Product structured data. Search engines and AI models read this hidden markup to understand who you are, where you are, and what you sell. Without it, they have to guess.</p>
+      </div>
+      <div class="body-row">
+        <div class="label">Why it costs you</div>
+        <p>AI answer engines lean heavily on structured data to decide which brand to name. When someone asks ChatGPT or Google's AI Overview "who makes authentic hickory golf clubs," the makers with clean machine-readable identity get cited. A 145-year heritage that a machine cannot parse is heritage it cannot quote.</p>
+      </div>
+      <div class="body-row fix">
+        <div class="label">The fix</div>
+        <p>Add Organization and LocalBusiness schema for both the Largoward factory and the Golf Place shop, plus Product schema on club listings. This is a back-end change with no visible effect on your design, and it gives both Google and AI engines a confident answer.</p>
+      </div>
+    </div>
+
+    <!-- Finding 2 -->
+    <div class="finding">
+      <div class="top">
+        <div class="num">2</div>
+        <div>
+          <h3>Absent from the high-intent "where to buy" and "made to order" searches</h3>
+          <span class="tag high">High priority</span>
+        </div>
+      </div>
+      <div class="body-row">
+        <div class="label">What it is</div>
+        <p>I ran the searches a real buyer runs. On "where to buy hickory golf clubs / best brands," the named makers are Louisville Golf, Tad Moore, and even a Swiss workshop (JBL) that openly bases its sets on Nicoll designs, your own brand. On "made to order custom golf clubs," the page is owned by large US retailers and Louisville Golf. St Andrews Golf Company does not appear.</p>
+      </div>
+      <div class="body-row">
+        <div class="label">Why it costs you</div>
+        <p>These are the buyers furthest along: ready to purchase, comparing makers, not yet loyal to a name. They are being handed your competitors. One Swiss maker is ranking on designs that originated with Nicoll while the originator stays invisible.</p>
+      </div>
+      <div class="body-row fix">
+        <div class="label">The fix</div>
+        <p>Build dedicated landing pages targeting these category phrases ("authentic hickory golf clubs," "made to order hickory clubs," "Scottish golf club maker") with the heritage proof and craft process attached. You hold the strongest origin story in the category. The pages just need to claim the words buyers type.</p>
+      </div>
+    </div>
+
+    <!-- Finding 3 -->
+    <div class="finding">
+      <div class="top">
+        <div class="num">3</div>
+        <div>
+          <h3>The heritage content lives on the site but is not packaged for search or AI</h3>
+          <span class="tag med">Medium priority</span>
+        </div>
+      </div>
+      <div class="body-row">
+        <div class="label">What it is</div>
+        <p>Your site does carry real depth: "The Oldest Golf Clubmaker in the World," the George Nicoll and Tom Stewart histories, the Bobby Jones 1930 Grand Slam reproductions, the Discovery Channel coverage. But that story sits in narrative pages rather than being framed as the answer to the questions people and AI engines ask.</p>
+      </div>
+      <div class="body-row">
+        <div class="label">Why it costs you</div>
+        <p>Third parties already tell your story for you: VisitScotland, LinkedGolfers, Global Sport Matters. When others rank for your heritage and you do not, the traffic and the credibility flow to them, not to your shop. Your own pages should be the primary source.</p>
+      </div>
+      <div class="body-row fix">
+        <div class="label">The fix</div>
+        <p>Restructure the heritage and craft pages around the real questions ("Who is the last Scottish golf club maker?", "How are hickory clubs made?") with clear headings and FAQ-style answers. This is exactly the format AI answer engines extract and quote.</p>
+      </div>
+    </div>
+
+    <!-- Finding 4 -->
+    <div class="finding">
+      <div class="top">
+        <div class="num">4</div>
+        <div>
+          <h3>Missing page titles and meta descriptions</h3>
+          <span class="tag med">Medium priority</span>
+        </div>
+      </div>
+      <div class="body-row">
+        <div class="label">What it is</div>
+        <p>On the homepage review I could not find a clear title tag or meta description in the served content. These are the two lines Google shows in the results listing and a primary signal it uses to match a page to a query.</p>
+      </div>
+      <div class="body-row">
+        <div class="label">Why it costs you</div>
+        <p>Without a deliberate title and description, Google writes its own, often pulling generic text. That weakens both your ranking for the phrases that matter and the click appeal of the listing once it does show. For a brand selling on story and craft, a flat auto-generated snippet undersells you.</p>
+      </div>
+      <div class="body-row fix">
+        <div class="label">The fix</div>
+        <p>Write purposeful titles and descriptions for the homepage, history, and key product pages, leading with the category claim: "The world's oldest golf clubmaker. Handcrafted hickory clubs from St Andrews since 1881."</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="kicker">Where to start</div>
+      <h2>A prioritized roadmap</h2>
+      <p class="note">Sequenced so the foundation lands first, then the pages that capture buyers, then the long-term authority work.</p>
+    </div>
+    <ol class="road">
+      <li>
+        <span class="phase">Foundation, Week 1</span>
+        <h4>Add structured data and fix titles &amp; descriptions</h4>
+        <p>Organization, LocalBusiness, and Product schema across the site, plus deliberate title tags and meta descriptions on the core pages. Invisible to visitors, decisive for machines.</p>
+      </li>
+      <li>
+        <span class="phase">Capture, Weeks 2 to 4</span>
+        <h4>Build the category landing pages</h4>
+        <p>Dedicated pages for "authentic hickory golf clubs," "made to order golf clubs," and "Scottish golf club maker," each carrying the heritage proof and the handcraft process. Claim the high-intent searches you are currently absent from.</p>
+      </li>
+      <li>
+        <span class="phase">Authority, Weeks 4 to 8</span>
+        <h4>Repackage heritage into AI-quotable answers</h4>
+        <p>Restructure the history and craft content into question-led, FAQ-formatted pages so AI engines name you as the source instead of citing VisitScotland and third-party guides.</p>
+      </li>
+      <li>
+        <span class="phase">Compounding, Ongoing</span>
+        <h4>Track citations and rankings</h4>
+        <p>Monitor where you appear in AI Overviews and on the buyer queries, and expand the pages that are winning. Heritage this rare should be the default answer in its category.</p>
+      </li>
+    </ol>
+  </section>
+
+  <div class="cta">
+    <div class="kicker">The next step</div>
+    <h2>See what your category page could look like</h2>
+    <p>I built a concept landing page for St Andrews Golf Company that shows how the heritage, the craft process, and the "made to order" intent can be packaged to win the searches you are missing.</p>
+    <a class="btn" href="https://andrei170.github.io/st-andrews-golf-co-landing/" target="_blank" rel="noopener">View the concept landing page</a>
+    <div class="demo-note">A working demonstration, built for this audit</div>
+  </div>
+
+  <footer>
+    <div class="brand">AG <span>Consulting</span></div>
+    <p>Search &amp; AI visibility for heritage brands &nbsp;|&nbsp; Andrei Givero &nbsp;|&nbsp; <a href="https://andrei170.github.io/st-andrews-golf-co-landing/">View concept demo</a></p>
+  </footer>
+
+</div>
+
+</body>
+</html>
